@@ -462,6 +462,13 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1re
 .gate-help{font-size:.9rem}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.slot.media{padding:0;border:0;background:#0A1230}
+.slot.media video,.slot.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,12,34,.78));pointer-events:none}
+.slot.media .cap{position:absolute;left:1.3rem;bottom:1.2rem;z-index:2;display:flex;flex-direction:column;color:#fff}
+.slot.media .cap small{color:rgba(255,255,255,.8)}
+.slot.media .ai{position:absolute;right:.7rem;top:.7rem;z-index:2;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(6,12,34,.62);padding:.35rem .55rem;border-radius:3px}
+.slot.media .snd{position:absolute;left:1rem;top:1rem;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(6,12,34,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
 </style>
 <div class="ribbon"><div class="wrap"><span>Website concept for AMD Fire Protection · not the live site</span><span>Prepared by Nima · November 2026</span></div></div>
 
@@ -613,11 +620,11 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1re
     </div>
   </section>
   <section class="wrap">
-    <div class="sh reveal"><h2>The <em class="s">crew</em></h2><p>The people behind every inspection, install and sign-off. Team photos and a short film are on the way.</p></div>
+    <div class="sh reveal"><h2>The <em class="s">crew</em></h2><p>The people behind every inspection, install and sign-off, from the depot to the plant room.</p></div>
     <div class="team reveal">
-      <div class="slot s-a"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span><b>A day with AMD Fire</b><small>A short film of the team on site. Coming soon.</small></div>
-      <div class="slot s-b"><b>Team portrait</b><small>Coming soon.</small></div>
-      <div class="slot s-c"><b>Office &amp; vans</b><small>Coming soon.</small></div>
+      <div class="slot s-a media"><video id="crewFilm" src="crew/crew-film.mp4" poster="crew/crew-film-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Sample film of a fire protection crew loading pipe onto a ute"></video><button class="snd" type="button" id="crewSnd" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="x" d="m16 9 5 6m0-6-5 6"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" style="display:none"/></svg></button><span class="cap"><b>A day with AMD Fire</b><small>On the road from the depot</small></span><span class="ai">AI-generated sample · not AMD's crew</span></div>
+      <div class="slot s-b media"><img src="crew/crew-portrait.jpg" alt="Sample image of a fitter beside a branded ute" loading="lazy" style="object-position:70% 50%"><span class="cap"><b>Ready for the next job</b></span><span class="ai">AI-generated sample</span></div>
+      <div class="slot s-c media"><img src="crew/crew-ute.jpg" alt="Sample image of crew loading red steel pipe onto a branded ute" loading="lazy"><span class="cap"><b>Utes stocked &amp; ready</b></span><span class="ai">AI-generated sample</span></div>
     </div>
   </section>
 </div>
@@ -873,4 +880,5 @@ footer .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1re
   addEventListener('load',function(){setTimeout(function(){hydrate(document)},1500)});
 })();
 </script>
+<script>(function(){var v=document.getElementById('crewFilm'),b=document.getElementById('crewSnd');if(!v||!b)return;b.onclick=function(){v.muted=!v.muted;if(v.paused)v.play();b.querySelector('.x').style.display=v.muted?'':'none';b.querySelector('.w').style.display=v.muted?'none':'';b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};})();</script>
 </body></html>
